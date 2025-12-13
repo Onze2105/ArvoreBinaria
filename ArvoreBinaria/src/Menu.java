@@ -41,17 +41,13 @@ public class Menu {
 
     public void opBuscar(){
         while (true){
-        System.out.println("Pesquisar nome na árvore, ou 'min' para o menor e 'max' para o maior valor" +
-        ": (ou 'sair' para encerrar.)");
+        System.out.println("Pesquisar nome na árvore (ou 'sair' para encerrar.)");
         String input = sc.nextLine().trim();
 
         if (input.equalsIgnoreCase("sair")){
             break;
-        }else if (input.equalsIgnoreCase("min")){
-                arvore.acharMin();
-            } else if (input.equalsIgnoreCase("max")){
-                arvore.acharMax();
-            } else {
+        }
+            else {
                 boolean encontrado = arvore.Buscar(input);
                 if(encontrado) {
                     System.out.println("Elemento '" + input + "' encontrado na árvore.");

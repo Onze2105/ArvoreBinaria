@@ -119,12 +119,6 @@ public class Arvore {
             raiz.setDireita(delElemRec(raiz.getDireita(), succ.getValor()));
         }
         return raiz;
-        
-
-        
-
-
-
     }
 
 
