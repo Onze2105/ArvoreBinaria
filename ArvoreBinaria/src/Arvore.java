@@ -47,15 +47,15 @@ public class Arvore {
             
     }
 
-    public void EmOrdem(){
-        EmOrdemRecursivo(raiz);
+    public void emOrdem(){
+        emOrdemRecursivo(raiz);
     }
 
-    private void EmOrdemRecursivo(Elemento raiz){
+    private void emOrdemRecursivo(Elemento raiz){
         if(raiz != null){
-            EmOrdemRecursivo(raiz.getEsquerda());
+            emOrdemRecursivo(raiz.getEsquerda());
             System.out.print(raiz.getValor() + " ");
-            EmOrdemRecursivo(raiz.getDireita());
+            emOrdemRecursivo(raiz.getDireita());
         }
     }
 
@@ -65,7 +65,7 @@ public class Arvore {
 
     private String acharMinRecursivo(Elemento raiz){
         if (raiz == null){
-            throw new IllegalStateException("A árvore está vazia");
+            throw new IllegalStateException("A árvore está vazia.");
         }
 
         if (raiz.getEsquerda() == null){
@@ -80,7 +80,7 @@ public class Arvore {
 
     private String acharMaxRecursivo(Elemento raiz){
         if(raiz == null){
-            throw new IllegalStateException("A árvore está vazia");
+            throw new IllegalStateException("A árvore está vazia.");
         }
 
         if(raiz.getDireita() == null){
@@ -88,4 +88,44 @@ public class Arvore {
         }
         return acharMaxRecursivo(raiz.getDireita());
     }
+
+    static Elemento getSucessor(Elemento curr){
+        curr = curr.getDireita();
+        while (curr != null && curr.getEsquerda() != null){
+            curr = curr.getEsquerda();
+        }
+        return curr;
+    }
+
+    public void delElem(String valor){
+        raiz = delElemRec(raiz, valor);
+    }
+
+    static Elemento delElemRec(Elemento raiz, String valor){
+        if (raiz == null){
+            return raiz;
+        }
+
+        if(raiz.getValor().compareTo(valor) > 0){
+            raiz.setEsquerda(delElemRec(raiz.getEsquerda(), valor));
+        } else if(raiz.getValor().compareTo(valor) < 0){
+            raiz.setDireita(delElemRec(raiz.getDireita(), valor));
+        } else{
+            if (raiz.getEsquerda() == null) return raiz.getDireita();
+            if (raiz.getDireita() == null) return raiz.getEsquerda();
+
+            Elemento succ = getSucessor(raiz);
+            raiz.setValor(succ.getValor());
+            raiz.setDireita(delElemRec(raiz.getDireita(), succ.getValor()));
+        }
+        return raiz;
+        
+
+        
+
+
+
+    }
+
+
 }

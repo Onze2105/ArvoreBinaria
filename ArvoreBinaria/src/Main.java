@@ -1,16 +1,17 @@
-public class Main{
+
+
+public class Main{    
     public static void main(String[] args){
         Arvore arvore = new Arvore();
+        Menu menu = new Menu(arvore);
+        menu.iniciarMenu();
 
-        arvore.Inserir("Filipe");
-        arvore.Inserir("Ana");
-        arvore.Inserir("Carlos");
-        arvore.Inserir("Beatriz");
-        arvore.Inserir("Daniel");
 
-        
 
-        System.out.println("Busca por 'Carlos': ");
+
+        /*
+
+         System.out.println("Busca por 'Carlos': ");
         if(arvore.Buscar("Carlos") == true){
             System.out.println("Elemento 'Carlos' encontrado na árvore.");
         } else{
@@ -27,6 +28,14 @@ public class Main{
 
         System.out.println("\nValor mínimo da árvore: " + arvore.acharMin());
         System.out.println("\nValor máximo da árvore: " + arvore.acharMax());
+
+        String nome = "Beatriz";
+        System.out.println("\nRemovendo o elemento: " + nome);
+        arvore.delElem(nome);
+
+        System.out.print("Elementos em ordem após remoção: ");
+        arvore.EmOrdem();
+        */
 
     }
 }

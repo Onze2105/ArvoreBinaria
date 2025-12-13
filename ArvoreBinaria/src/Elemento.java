@@ -14,6 +14,10 @@ public class Elemento {
         return valor;
     }
 
+    public String setValor(String valor){
+        return this.valor = valor;
+    }
+
     public Elemento getEsquerda(){
         return esquerda;
     }
